@@ -76,7 +76,7 @@ New
 ### get_config
 Create new session for project when client establishes connection:
 ```
-POST api/2/project/[id]/session
+POST api/2/project/:id/session
 ```
 Returns:
 ```
@@ -97,7 +97,7 @@ If client already has device_id, it should be included as a parameter to indicat
 
 Then retrieve data from project, speaker and audiotrack models related to project:
 ```
-GET api/2/project/[id]
+GET api/2/project/:id
 ```
 Returns:
 ```
@@ -175,7 +175,7 @@ Returns:
 ```
 ### get_tags
 ```
-GET api/2/project/[id]/tags
+GET api/2/project/:id/tags
 ```
 Return example:
 ```
@@ -245,7 +245,51 @@ Return example:
     "speak": [ ... ]
 }
 ```
-I am not sure how best to RESTfully include the optional session_id parameter.  My gut tells me that optional parameters can be included as a query argument rather than part of the URL path, but I have not found clear best practices.  In other words, if the client wanted to include the session_id, which is used to determine the localization of the session, the request would look like this:
+I am not sure how best to RESTfully include the optional session_id parameter.  My gut tells me that optional parameters can be consistently included as a query argument rather than part of the URL path, but I have not found clear best practices.  In other words, in this case, if the client wanted to include the session_id, which is used to determine the localization of the session, the request would look like this:
 ```
-GET api/2/project/[id]/tags?session_id=1
+GET api/2/project/:id/tags?session_id=1
+```
+
+### request_stream
+A basic request for new stream:
+```
+POST api/2/session/:id/stream
+```
+A request for a new stream with additional optional parameters:
+```
+POST api/2/session/:id/stream?latitude=1&longitude=1&tags=1,2,3&audio_stream_bitrate=128
+```
+
+### modify_stream
+Modifying the tag filters of an existing stream:
+```
+PATCH api/2/stream/:id?tags=1,2,3
+```
+Currently RW uses session_id to identify streams because there should only ever be one current stream per session.  Since session isn't currently a model, I'm not sure how best to handle stream-related operations.
+
+### move_listener
+Change the location of the listener for an existing stream (geo_listen_enabled projects only):
+```
+PATCH api/2/stream/:id?latitude=2&longitude=2
+```
+
+### get_current_streaming_asset
+```
+GET api/2/stream/:id/current
+```
+
+### play_asset_in_stream
+```
+PATCH api/2/stream/:id/asset/:aid
+```
+Not sure if PUT or PATCH makes more sense here, but all it has to do is trigger the current code triggered by play_asset_in_stream which plays the asset of given asset_id next in the stream regardless of any previous asset queueing.
+
+### skip_ahead
+```
+PATCH api/2/stream/:id/next
+```
+
+### heartbeat
+```
+POST api/2/stream/:id/heartbeat
 ```
