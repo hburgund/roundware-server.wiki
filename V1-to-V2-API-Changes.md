@@ -20,58 +20,94 @@ HTTP API design guide extracted from work on the Heroku Platform API: https://gi
 api/1/?operation=current_version
 
 ### GET/POST/PUT/PATCH/DELETE api/2/sessions/:id
-api/1/rest/session/:id
+Replaces:
 
-api/1/?operation=get_config
+    api/1/rest/session/:id
+    api/1/?operation=get_config
 
 ### POST api/2/stream
-api/1/?operation=request_stream
+Replaces:
+
+    api/1/?operation=request_stream
+
 ### PATCH api/2/stream
-api/1/?operation=modify_stream
+Replaces:
+
+    api/1/?operation=modify_stream
+
 ### GET api/2/stream/current
-api/1/?operation=get_current_streaming_asset
+Replaces:
+
+    api/1/?operation=get_current_streaming_asset
+
 ### PUT api/2/stream/current
-api/1/?operation=play_asset_in_stream
+Replaces:
+
+    api/1/?operation=play_asset_in_stream
+
 ### POST api/2/stream/actions/next
-api/1/?operation=skip_ahead
+Replaces:
+
+    api/1/?operation=skip_ahead
+
 ### POST api/2/stream/actions/last
 New
+
 ### POST api/2/stream/actions/heartbeat
-api/1/?operation=heartbeat
+Replaces:
+
+    api/1/?operation=heartbeat
 
 ### GET/POST/PUT/PATCH/DELETE api/2/events/:id
-api/1/?operation=log_event
+Replaces:
 
-api/1/rest/event/:id
-
-api/1/?operation=get_events
+    api/1/?operation=log_event
+    api/1/rest/event/:id
+    api/1/?operation=get_events
 
 ### GET/POST/PATCH/DELETE api/2/listenevents/:id
-api/1/rest/listeninghistoryitem/:id
+Replaces:
+
+    api/1/rest/listeninghistoryitem/:id
 
 ### GET/POST/PUT/PATCH/DELETE api/2/envelopes/:id
-api/1/?operation=create_envelope
+Replaces:
+
+    api/1/?operation=create_envelope
+
 ### GET/POST/DELETE api/2/envelopes/:id/assets/:id
-api/1/?operation=add_asset_to_envelope
+Replaces:
+
+    api/1/?operation=add_asset_to_envelope
 
 ### GET/POST/PUT/PATCH/DELETE api/2/projects/:id
-api/1/rest/project/:id
+Replaces:
+
+    api/1/rest/project/:id
+
 ### GET api/2/projects/:id/tags
-api/1/?operation=get_tags
+Replaces:
+
+    api/1/?operation=get_tags
+
 ### GET api/2/projects/:id/assets
-api/1/?operation=get_available_assets
+Replaces:
+
+    api/1/?operation=get_available_assets
 
 ### GET/POST/PATCH/DELETE api/2/assets/:id
-api/1/?operation=get_asset_info
+Replaces:
 
-api/1/rest/assetlocations/:id
+    api/1/?operation=get_asset_info
+    api/1/rest/assetlocations/:id
+    api/1/rest/asset/:id
 
-api/1/rest/asset/:id
-
-### GET/POST/PATCH/DELETE api/2/asset/:id/tags
+### GET/POST/PATCH/DELETE api/2/assets/:id/tags
 
 ### GET/POST/DELETE api/2/assets/:id/actions/vote/[type]
-api/1/?operation=vote_asset
+Replaces:
+
+    api/1/?operation=vote_asset
 
 ### GET/POST/PUT/PATCH/DELETE api/2/tags/:id
 New
