@@ -2,6 +2,8 @@ The current Roundware V1 API is a mix of RESTful and non-RESTful web service cal
 
 The V1 API is currently located at /roundware for the non-RESTful calls, and /roundware/api/v1 for the RESTful calls. This is being changed to /api/1 and /api/1/rest respectively to logically make way for a fully RESTful V2 API at /api/2. The V1 API will be listed using the new paths.
 
+HTTP API design guide extracted from work on the Heroku Platform API: https://github.com/interagent/http-api-design
+
 ### Milestones
 1. Make V2 a functional equivalent of V1. V1 is now deprecated.
 2. Implement client authentication tokens for mobile clients and user auth for admin web.
