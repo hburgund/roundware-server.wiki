@@ -28,7 +28,13 @@ POST account creation parameters, one of two API endpoints accessible without a 
 * **client_type** - Required to _generate_ a new account, device type metadata. Examples: iPhone, iPad, Samsung Galaxy S4, etc.
 * **client_system** - Required to _generate_ a new account, device system metadata. Examples: Android 4.1.2, iPhone OS-7.0.4, etc.
 * **language** - Optional to _generate_ a new account. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). If blank, the default language of 'en' is assumed.
+
 Note: Roundware apps generate initial user accounts for mobile devices. Users will be able to claim their accounts or register on initial startup in the future.
+
+Access permissions:
+* Anonymous: POST
+* Authenticated: GET, PATCH
+* Admin: POST, GET, PATCH, DELETE
 
 ### POST api/2/obtain_token
 New.
@@ -37,81 +43,161 @@ Parameters:
 * **username/email** - Required to authenticate an existing account
 * **password** - Required to authenticate an existing account
 
-### GET/POST/PUT/PATCH/DELETE api/2/sessions/:id
+Access permissions:
+* Anonymous: POST
+* Authenticated: POST
+* Admin: POST
+
+### GET/POST/PATCH/DELETE api/2/sessions/:id
 Replaces:
 
     api/1/rest/session/:id
     api/1/?operation=get_config
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST, PATCH, DELETE
+* Admin: GET, POST, PATCH, DELETE
 
 ### POST api/2/stream
 Replaces:
 
     api/1/?operation=request_stream
 
+Access permissions:
+* Anonymous: None
+* Authenticated: POST
+* Admin: POST
+
 ### PATCH api/2/stream
 Replaces:
 
     api/1/?operation=modify_stream
+
+Access permissions:
+* Anonymous: None
+* Authenticated: PATCH
+* Admin: PATCH
 
 ### GET api/2/stream/current
 Replaces:
 
     api/1/?operation=get_current_streaming_asset
 
+Access permissions:
+* Anonymous: None
+* Authenticated: GET
+* Admin: GET
+
 ### PUT api/2/stream/current
 Replaces:
 
     api/1/?operation=play_asset_in_stream
 
+Access permissions:
+* Anonymous: None
+* Authenticated: PUT
+* Admin: PUT
+
 ### POST api/2/stream/actions/next
 Replaces:
 
-    api/1/?operation=skip_ahead
+    api/1/?ofperation=skip_ahead
+
+Access permissions:
+* Anonymous: None
+* Authenticated: POST
+* Admin: POST
 
 ### POST api/2/stream/actions/last
 New
+
+Access permissions:
+* Anonymous: None
+* Authenticated: POST
+* Admin: POST
 
 ### POST api/2/stream/actions/heartbeat
 Replaces:
 
     api/1/?operation=heartbeat
 
-### GET/POST/PUT/PATCH/DELETE api/2/events/:id
+Access permissions:
+* Anonymous: None
+* Authenticated: POST
+* Admin: POST
+
+### GET/POST/DELETE api/2/events/:id
 Replaces:
 
     api/1/?operation=log_event
     api/1/rest/event/:id
     api/1/?operation=get_events
 
-### GET/POST/PATCH/DELETE api/2/listenevents/:id
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST
+* Admin: GET, POST, DELETE?
+
+### GET/POST/DELETE api/2/listenevents/:id
 Replaces:
 
     api/1/rest/listeninghistoryitem/:id
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST
+* Admin: GET, POST, DELETE?
 
 ### GET/POST/PUT/PATCH/DELETE api/2/envelopes/:id
 Replaces:
 
     api/1/?operation=create_envelope
 
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST, PUT, PATCH, DELETE, edit/delete for items owned by user only
+* Admin: GET, POST, PUT, PATCH, DELETE
+
 ### GET/POST/DELETE api/2/envelopes/:id/assets/:id
 Replaces:
 
     api/1/?operation=add_asset_to_envelope
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST, DELETE, edit/delete for items owned by user only
+* Admin: GET, POST, DELETE
 
 ### GET/POST/PUT/PATCH/DELETE api/2/projects/:id
 Replaces:
 
     api/1/rest/project/:id
 
-### GET api/2/projects/:id/tags
+Access permissions:
+* Anonymous: None
+* Authenticated: GET
+* Admin: GET, POST, PUT, PATCH, DELETE
+
+### GET/POST/DELETE api/2/projects/:id/tags/:id
 Replaces:
 
     api/1/?operation=get_tags
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET
+* Admin: GET, POST, DELETE
 
 ### GET api/2/projects/:id/assets
 Replaces:
 
     api/1/?operation=get_available_assets
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET
+* Admin: GET
 
 ### GET/POST/PATCH/DELETE api/2/assets/:id
 Replaces:
@@ -120,15 +206,35 @@ Replaces:
     api/1/rest/assetlocations/:id
     api/1/rest/asset/:id
 
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST, PATCH, DELETE, edit/delete for items owned by user only
+* Admin: GET, POST, PATCH, DELETE
+
 ### GET/POST/PATCH/DELETE api/2/assets/:id/tags
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST, PATCH, DELETE, edit/delete for items owned by user only
+* Admin: GET, POST, PATCH, DELETE
 
 ### GET/POST/DELETE api/2/assets/:id/actions/vote/[type]
 Replaces:
 
     api/1/?operation=vote_asset
 
+Access permissions:
+* Anonymous: None
+* Authenticated: GET, POST, DELETE, edit/delete for items owned by user only
+* Admin: GET, POST, DELETE
+
 ### GET/POST/PUT/PATCH/DELETE api/2/tags/:id
 New
+
+Access permissions:
+* Anonymous: None
+* Authenticated: GET
+* Admin: GET, POST, PUT, PATCH, DELETE
 
 ## Organized by v1 API operation
 
