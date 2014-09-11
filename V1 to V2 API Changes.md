@@ -293,3 +293,53 @@ Change the location of the listener for an existing stream (geo_listen_enabled p
 ### heartbeat
 
     POST api/2/stream/actions/heartbeat
+
+### create_envelope
+
+    POST api/2/envelopes/
+
+additional parameter:
+
+    session_id
+
+### add_asset_to_envelope
+
+    POST api/2/envelopes/:id/assets/:id
+
+additional parameters:
+
+    latitude
+    longitude
+    tags
+    mediatype
+    file
+    submitted
+
+### get_asset_info
+
+    GET api/2/assets/:id
+
+### get_available_assets
+
+    GET api/2/projects/:id/assets/?tagids=26,36&latitude=47.654139&longitude=-122.335914&radius=500&mediatype=audio
+
+additional optional parameters:
+
+    envelope_id
+    language
+   
+### log_event
+
+    POST api/2/events/
+
+including data:
+
+    session_id
+    event_type
+    latitude
+    longitude
+    tags
+
+### vote_asset
+
+    POST api/2/assets/:id/actions/vote/[type]
