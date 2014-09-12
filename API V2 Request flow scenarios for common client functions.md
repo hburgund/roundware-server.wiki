@@ -4,6 +4,8 @@
 
     POST api/2/obtain_token
 
+Should be done ONCE per application install. Tokens do not expire.
+
 #####Get project data
 
     GET api/2/projects/:id
@@ -15,6 +17,8 @@
 #####Get tags for project
 
     GET api/2/projects/:id/tags
+
+This data should be returned in "Get project data"
 
 ##Listen
 
@@ -35,7 +39,7 @@ Optional parameters
 
 #####Modify audio stream for tag filter updates
 
-    PATCH api/2/stream/:id
+    PATCH api/2/stream
 
 Required parameter
 
@@ -43,7 +47,7 @@ Required parameter
 
 #####Modify audio stream for location updates
 
-    PATCH api/2/stream/:id
+    PATCH api/2/stream
 
 Required parameters
 
