@@ -199,7 +199,9 @@ Access permissions:
 * Authenticated: GET
 * Admin: GET
 
-### GET/POST/PATCH/DELETE api/2/assets/:id
+### GET/POST/PUT/PATCH/DELETE api/2/assets/:id
+Status: Implemented, needs `DjangoObjectPermissions` configuration.
+
 Replaces:
 
     api/1/?operation=get_asset_info
@@ -207,16 +209,16 @@ Replaces:
     api/1/rest/asset/:id
 
 Access permissions:
-* Anonymous: None
-* Authenticated: GET, POST, PATCH, DELETE, edit/delete for items owned by user only
-* Admin: GET, POST, PATCH, DELETE
+* Anonymous: None.
+* Authenticated: GET/POST. PUT/PATCH/DELETE for objects owned by user. 
+* Admin: GET/POST/PUT/PATCH/DELETE.
 
 ### GET/POST/PATCH/DELETE api/2/assets/:id/tags
 
 Access permissions:
 * Anonymous: None
-* Authenticated: GET, POST, PATCH, DELETE, edit/delete for items owned by user only
-* Admin: GET, POST, PATCH, DELETE
+* Authenticated: GET. POST/PUT/PATCH/DELETE for objects owned by user. 
+* Admin: GET/POST/PUT/PATCH/DELETE.
 
 ### GET/POST/DELETE api/2/assets/:id/actions/vote/[type]
 Replaces:
@@ -230,6 +232,7 @@ Access permissions:
 
 ### GET/POST/PUT/PATCH/DELETE api/2/tags/:id
 New
+Status: Implemented, needs Serializer work.
 
 Access permissions:
 * Anonymous: None
