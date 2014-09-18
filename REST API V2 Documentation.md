@@ -51,9 +51,9 @@ Replaces:
     api/1/?operation=get_config
 
 Access permissions:
-* Anonymous: None
-* Authenticated: GET, POST, PATCH
-* Admin: GET, POST, PATCH
+* Anonymous: None.
+* Authenticated: GET/POST/PUT/PATCH for objects owned by user.
+* Admin: GET/POST/PUT/PATCH.
 
 ### POST api/2/stream
 Replaces:
