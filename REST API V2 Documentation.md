@@ -1,7 +1,7 @@
 HTTP API design guide: https://github.com/interagent/http-api-design
 
 ### Milestones
-1. Make V2 a functional equivalent of V1. V1 is now deprecated.
+1. Make V2 a functional equivalent of V1. V1 is now deprecated. (In progress)
 2. Implement client authentication tokens for mobile clients and user auth for admin web.
 3. Implement new V2-only functionality. Determine V1 removal timeline.
 
