@@ -1,4 +1,5 @@
-HTTP API design guide: https://github.com/interagent/http-api-design
+The original Roundware V1 API is a mix of RESTful and non-RESTful web service calls returning JSON. In an effort to simplify and standardize, it will be replaced with a fully RESTful V2 API.
+API design guide: https://github.com/interagent/http-api-design
 
 ### Milestones
 1. Make V2 a functional equivalent of V1. V1 is now deprecated. (In progress)
