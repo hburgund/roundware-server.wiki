@@ -1,5 +1,3 @@
-The current Roundware V1 API is a mix of RESTful and non-RESTful web service calls returning JSON. In an effort to simplify and standardize, it will be replaced with a fully RESTful V2 API.
-
 The V1 API is located at /api/1 and /api/1/rest. A fully RESTful V2 API will be at /api/2. 
 
 ## Organized by v1 API operation
