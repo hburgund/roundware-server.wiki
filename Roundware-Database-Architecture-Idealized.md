@@ -10,7 +10,7 @@ FileData(Model):
     filesize
     created
     changed
-    lang = The file/image language, defaults to NULL for undefined langauge.
+    lang # The file/image language, defaults to NULL for undefined langauge.
     class Meta:
         abstract = True
 
@@ -37,6 +37,7 @@ Tag(Model):
     description
     enabled
     weight
+    assets = ManyToMany(Asset)
 
 Project(Model):
     # [...] etc
@@ -54,11 +55,13 @@ Asset(Model):
     description
     published #Submitted? Enabled?
     # Location??? - Should all Assets have a stored location? I don't think so...
-    tags = ManyToMany(Tag)
+    tags = ManyToMany(Tag) # May need to be care about the reference loop.
 
 AssetAudio(Asset):
     duration
-    files = ManyToMany(File) # An asset will generally have one file, but optionally allow many to support multiple languages. At least one File is required.
+    # An asset will generally have one file, but optionally allow many to support
+    # multiple languages. At least one File is required.
+    files = ManyToMany(File)
 
 AssetRecording(AssetAudio):
     latitude
