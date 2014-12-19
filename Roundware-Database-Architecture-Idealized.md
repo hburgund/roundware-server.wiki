@@ -5,6 +5,7 @@ This uses Django abstract and multi-table models: https://docs.djangoproject.com
 ```python
 FileData(Model):
     fid = AutoField(primary_key=True)
+    pid = ForeignKey(Project)
     uid = ForeignKey(User)
     mimetype
     filesize
@@ -22,6 +23,7 @@ Image(FileData):
 
 Category(Model):
     cid = AutoField(primary_key=True)
+    pid = ForeignKey(Project)
     title # Translatable
     label_create # "Who are you?"
     label_view # "Select gender(s)"
@@ -40,9 +42,7 @@ Tag(Model):
     related_tags = ManyToMany(Tag) # Used to create user flows aka choose your own adventure.
 
 Project(Model):
-    # [...] etc
-    categories = ManyToMany(Category)
-    # [...] etc
+    # [...] todo
 
 Asset(Model):
     aid = AutoField(primary_key=True)
