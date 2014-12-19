@@ -10,7 +10,7 @@ FileData(Model):
     filesize
     created
     changed
-    lang # The file/image language, defaults to NULL for undefined langauge.
+    lang # The file/image language, defaults to NULL for undefined language.
     class Meta:
         abstract = True
 
@@ -22,7 +22,7 @@ Image(FileData):
 
 Category(Model):
     cid = AutoField(primary_key=True)
-    name
+    title # Translatable
     label_create # "Who are you?"
     label_view # "Select gender(s)"
     default = ForeignKey(Tag)
@@ -33,11 +33,10 @@ Category(Model):
 Tag(Model):
     tid = AutoField(primary_key=True)
     cid = ForeignKey(Category)
-    name
-    description
+    title # Translatable
+    description # Translatable
     enabled
     weight
-    assets = ManyToMany(Asset)
 
 Project(Model):
     # [...] etc
@@ -51,11 +50,13 @@ Asset(Model):
     asset_type
     created
     changed
-    title
-    description
+    title # Translatable and optional
+    description # For admin use only.
     published #Submitted? Enabled?
-    # Location??? - Should all Assets have a stored location? I don't think so...
-    tags = ManyToMany(Tag) # May need to be care about the reference loop.
+    latitude
+    longitude
+    tags = ManyToMany(Tag)
+    physical_objs = ManyToMany(PhysicalObj)
 
 AssetAudio(Asset):
     duration
@@ -63,26 +64,23 @@ AssetAudio(Asset):
     # multiple languages. At least one File is required.
     files = ManyToMany(File)
 
+# Different from regular audio assets because they can play in the audio streams.
 AssetRecording(AssetAudio):
-    latitude
-    longitude
+    pass
 
-AssetSpeaker(Asset):
-    latitude
-    longitude
+AssetSpeaker(AssetAudio):
     maxdistance
     mindistance
     maxvolume
     minvolume
     stream_uri # Stream or file is required.
     stream_uri_backup
-    files = ManyToMany(File)
+    files = ManyToMany(File)    
     # Maybe we have a table of Speaker start times, so the loops can be synced across devices?
 
 AssetImage(Asset):
-    height
-    width
     files = ManyToMany(Image)
+    # Note: height/width is stored in the image file field.
 
 AssetVideo(Asset):
     files = ManyToMany(File)
@@ -90,15 +88,23 @@ AssetVideo(Asset):
     width
     fps
     duration
+    format
 
 AssetText(Asset):
-    text
-    html
+    text # Translatable (How?)
+    html # Translatable
 
-# Needed?
-AssetIcon(AssetImage):
-    pass
+PhysicalObj(Model):
+    lid = AutoField(primary_key=True)
+    pid = ForeignKey(Project)
+    tags = ManyToMany(Tag)
+    latitude
+    longitude
+    title # Translatable
+    obj_type # painting, sculpture, tree, fire exit, etc.
+```
 
-``` 
+Mini-Summary:
+Assets are all forms of media (images, photos, video, and text) allowing multiple files to support multiple languages. Tags are simple text words/phrases grouped in TagCategories to describe Assets and PhysicalObjs. PhysicalObjs represent real world GPS (or otherwise) located objects. Assets point to PhysicalObjs.
 
 Incomplete!!!
