@@ -13,11 +13,11 @@ To run individual unit test (for example):
 
 ## Stream testing script
 
-We have a script that starts up a stream and then moves the listener in and out of range of the default asset at lat/lon 1/1.  TO run this test:
+We have a script that starts up a stream and then moves the listener in and out of range of the default asset at lat/lon 1/1.  To run this test:
 ```
 ./scripts/stream-test.sh
 ```
-You can add additional test assets using this script:
+You can add additional ambient test assets to project #1 using this script:
 ```
 ./scripts/add-test-audio.py
 ```
@@ -48,6 +48,6 @@ and move the listener:
 ```
 http://localhost:8888/api/1/?operation=move_listener&session_id=1&latitude=1&longitude=1
 ```
-you should then hear voices filtering into the ambient music.  The default database only contains one audio asset.
+you should then hear ambient sounds (if you've added the test audio) filtering into the ambient music.  The default database only contains one audio asset.
 
-If all of this works, things are looking good, but obviously this is only the most basic core functionality.  You can look at the RW logs at ```/var/log/roundware``` for more info on what's going on especially if something goes wrong.
+If all of this works, things are looking good, but obviously this is only the most basic core functionality.  You can look at the RW logs at `/var/log/roundware` for more info on what's going on especially if something goes wrong.
