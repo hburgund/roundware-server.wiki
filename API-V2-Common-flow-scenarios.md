@@ -2,7 +2,7 @@
 
 #####Obtain Token
 
-    POST api/2/obtain_token
+    POST api/2/user
 
 Should be done ONCE per application install. Tokens do not expire.
 
@@ -16,9 +16,9 @@ Should be done ONCE per application install. Tokens do not expire.
 
 #####Get tags for project
 
-    GET api/2/projects/:id/tags
+    GET api/2/projects/:id/tags?session_id=1
 
-This data should be returned in "Get project data"
+session_id parameter is used for localization currently as each session is assigned a localization and tags require localization.  It is optional, defaulting to 'en'.
 
 ##Listen
 
