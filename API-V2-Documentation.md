@@ -53,8 +53,8 @@ Replaces:
     api/1/?operation=get_config
 
 Parameters:
-* **client_system** - Required to _generate_ a new account, device system metadata. Examples: Android 4.1.2, iPhone OS-7.0.4, etc.
-* **language** - Optional to _generate_ a new account. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). If blank, the default language of 'en' is assumed.
+* **client_system** - Device system metadata. Examples: Android 4.1.2, iPhone OS-7.0.4, etc. Stored on session basis because device systems can change over time.
+* **language** - Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). If blank, the default language of 'en' is assumed.  Stored on session basis because device language can change between sessions.
 
 Access permissions:
 * Anonymous: None.
@@ -104,7 +104,7 @@ Access permissions:
 ### POST api/2/stream/actions/next
 Replaces:
 
-    api/1/?ofperation=skip_ahead
+    api/1/?operation=skip_ahead
 
 Access permissions:
 * Anonymous: None
@@ -181,7 +181,7 @@ Access permissions:
 * Authenticated: GET
 * Admin: GET, POST, PUT, PATCH, DELETE
 
-### GET/POST/DELETE api/2/projects/:id/tags/:id
+### GET/POST/DELETE api/2/projects/:id/tags
 Replaces:
 
     api/1/?operation=get_tags
