@@ -34,17 +34,15 @@ Access permissions:
 * Authenticated: GET, PATCH
 * Admin: POST, GET, PATCH, DELETE
 
-### POST api/2/obtain_token
-New.
-Authenticate an account and get a authentication token. One of two API endpoints accessible without a bearer token.
-Parameters:
-* **username/email** - Required to authenticate an existing account
-* **password** - Required to authenticate an existing account
+Examples:
 
-Access permissions:
-* Anonymous: POST
-* Authenticated: POST
-* Admin: POST
+A request to “api/2/users/“ with post params of device_id 12345 and client_type “iPad” would produce a result similar to:
+
+`{`
+`"username": "12345",`
+`"token": "2517321c7babab0f6259a895d82f510e0d0db34e"`
+`}`
+
 
 ### GET/POST/PATCH/DELETE api/2/sessions/:id
 Replaces:
