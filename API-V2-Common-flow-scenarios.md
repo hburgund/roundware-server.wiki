@@ -2,7 +2,7 @@
 
 #####Obtain Token
 
-    POST api/2/user
+    POST api/2/users
 
 Should be done ONCE per application install. Tokens do not expire.
 
