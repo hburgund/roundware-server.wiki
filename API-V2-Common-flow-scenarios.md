@@ -6,13 +6,13 @@
 
 Should be done ONCE per application install. Tokens do not expire.
 
-#####Get project data
-
-    GET api/2/projects/:id
-
 #####Create new session
 
     POST api/2/sessions
+
+#####Get project data
+
+    GET api/2/projects/:id
 
 #####Get tags for project
 
