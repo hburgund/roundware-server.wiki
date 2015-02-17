@@ -6,3 +6,4 @@ In an attempt to be consistent across API calls, I want to lay out some guidelin
 * any ids included in urls should refer to the item immediately preceding them in the url itself
  * `GET api/2/project/2` returns data about project with id=2
  
+* all calls should have example calls and example responses showing all possible params (optional and otherwise) to make it easier for those adopting the protocol
