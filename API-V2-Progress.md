@@ -188,7 +188,7 @@ A request to "api/2/stream/" with a parameter of session_id=1 would produce a re
 
 ```json
 {
-    "stream_url": "http://localhost:8000/stream7.mp3",
+    "stream_url": "http://localhost:8000/stream1.mp3",
     "stream_id": 1
 }
 ```
