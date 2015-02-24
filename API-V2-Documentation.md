@@ -79,7 +79,7 @@ Access permissions:
 * Authenticated: PATCH
 * Admin: PATCH
 
-### GET api/2/stream/current
+### GET api/2/stream/:id/current
 Replaces:
 
     api/1/?operation=get_current_streaming_asset
@@ -89,7 +89,7 @@ Access permissions:
 * Authenticated: GET
 * Admin: GET
 
-### PUT api/2/stream/current
+### PUT api/2/stream/:id/current
 Replaces:
 
     api/1/?operation=play_asset_in_stream
@@ -99,7 +99,7 @@ Access permissions:
 * Authenticated: PUT
 * Admin: PUT
 
-### POST api/2/stream/actions/next
+### POST api/2/stream/:id/next
 Replaces:
 
     api/1/?operation=skip_ahead
@@ -109,7 +109,7 @@ Access permissions:
 * Authenticated: POST
 * Admin: POST
 
-### POST api/2/stream/actions/last
+### POST api/2/stream/:id/last
 New
 
 Access permissions:
@@ -117,7 +117,7 @@ Access permissions:
 * Authenticated: POST
 * Admin: POST
 
-### POST api/2/stream/actions/heartbeat
+### POST api/2/stream/:id/heartbeat
 Replaces:
 
     api/1/?operation=heartbeat
