@@ -8,10 +8,7 @@ POST account creation parameters and obtain a token. The only API endpoint acces
 **Note**: Roundware apps generate initial user accounts for mobile devices. Users will be able to claim their accounts or register on initial startup in the future.
 
 Access permissions:
-
-* Anonymous: POST
-* Authenticated: None
-* Admin: None
+* Anonymous
 
 Example:
 
@@ -36,9 +33,7 @@ Parameters:
 * **language** - Defaults to 'en' if not provided. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). Stored on session basis because device language can change between sessions.
 
 Access permissions:
-* Anonymous: None.
-* Authenticated: POST
-* Admin: None
+* Authenticated
 
 Example:
 
@@ -125,9 +120,7 @@ Retrieves information about a project
 * **session_id** - Required.  Allows tags to be localized based on language of session
 
 Access permissions:
-* Anonymous: None
-* Authenticated: GET
-* Admin: None
+* Authenticated
 
 Example:
 
@@ -175,5 +168,50 @@ A request to "api/2/projects/1/tags" with a parameter of session_id=1 would prod
             "select": "single"
         }
     ]
+}
+```
+
+
+### POST api/2/stream/
+
+Creates a new audio stream for a session.  The stream_id will match the session_id, and is used in subsequent stream requests.
+
+Parameters:
+* **session_id** - Required.
+
+Access permissions:
+* Authenticated
+
+Example:
+
+A request to "api/2/stream/" with a parameter of session_id=1 would produce a result similar to:
+
+```json
+{
+    "stream_url": "http://localhost:8000/stream7.mp3",
+    "stream_id": 1
+}
+```
+
+
+### PATCH api/2/stream/:id/
+
+Modifies an existing stream with either tags, location, or both. Referenced by stream id.
+
+Request Body Parameters:
+* **tags** - one or more tag IDs
+* **longitude** - paired with latitude to modify stream location
+* **latitude** - paired with longitude to modify stream location
+
+Access permissions:
+* Authenticated
+
+Example:
+
+A request to "api/2/stream/1/" with a parameter of tags=3 would produce a result similar to:
+
+```json
+{
+    "success": true
 }
 ```
