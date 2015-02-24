@@ -200,6 +200,9 @@ Modifies an existing stream with either tags, location, or both. Referenced by s
 
 Request Body Parameters:
 * **tags** - one or more tag IDs
+
+**OR**
+
 * **longitude** - paired with latitude to modify stream location
 * **latitude** - paired with longitude to modify stream location
 
