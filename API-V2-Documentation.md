@@ -69,7 +69,7 @@ Access permissions:
 * Authenticated: POST
 * Admin: POST
 
-### PATCH api/2/stream
+### PATCH api/2/stream/:id/
 Replaces:
 
     api/1/?operation=modify_stream
