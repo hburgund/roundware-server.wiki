@@ -1,3 +1,7 @@
+### Error Handling
+
+DRF has a standard way of returning error conditions in which the HTTP status code is the measure of success, and the JSON response body includes a single "detail" field with the cause of error.  In the interest of not fighting the framework, the following endpoints operate in the same manner.  Errors will present a HTTP 400 BAD REQUEST, along with a detail field for explanation. Success will be in the form of a HTTP 200, along with a response body filled with relevant resulting data.
+
 ###POST api/2/users/
 
 POST account creation parameters and obtain a token. The only API endpoint accessible without a token:
@@ -211,10 +215,12 @@ Access permissions:
 
 Example:
 
-A request to "api/2/stream/1/" with a parameter of tags=3 would produce a result similar to:
+A request to "api/2/stream/1/" with a parameter of tags=3 would produce a response code of 200 with no response body.
+
+A malformed or incomplete request may result in a response code of 400 and a response of:
 
 ```json
 {
-    "success": true
+    "detail": "session_id=53 does not exist."
 }
 ```
