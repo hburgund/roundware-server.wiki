@@ -221,6 +221,6 @@ A malformed or incomplete request may result in a response code of 400 and a res
 
 ```json
 {
-    "detail": "session_id=53 does not exist."
+    "detail": "stream 53 does not exist."
 }
 ```
