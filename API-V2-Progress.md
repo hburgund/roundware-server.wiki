@@ -62,6 +62,8 @@ A request to "api/2/sessions/" with post params of project=1, starttime="2015-01
 
 Retrieves information about a project
 
+* **session_id** - Required.  Allows project text to be localized based on language of session
+
 Access permissions:
 * Anonymous: None
 * Authenticated: GET
@@ -69,7 +71,7 @@ Access permissions:
 
 Example:
 
-A request to "api/2/projects/1/" would produce a result similar to:
+A request to "api/2/projects/1/?session_id=53" would produce a result similar to:
 
 ```json
 {
@@ -98,22 +100,10 @@ A request to "api/2/projects/1/" would produce a result similar to:
     "ordering": "random",
     "demo_stream_enabled": false,
     "demo_stream_url": "http://example.org:8000/scapes1.mp3",
-    "sharing_message_loc": [
-        49,
-        50
-    ],
-    "out_of_range_message_loc": [
-        47,
-        48
-    ],
-    "legal_agreement_loc": [
-        53,
-        54
-    ],
-    "demo_stream_message_loc": [
-        47,
-        48
-    ]
+    "sharing_message": "Check out this awesome recording I made using Roundware!",
+    "out_of_range_message": "You are out of range of this Roundware project. Please go somewhere within range and try again. Thank you.",
+    "legal_agreement": "Herein should be the brief legal agreement that participants need to agree to in order to make and submit a recording to a Roundware project.",
+    "demo_stream_message": "You are out of range of this Roundware project. Please go somewhere within range and try again. Thank you."
 }
 ```
 
@@ -128,7 +118,7 @@ Access permissions:
 
 Example:
 
-A request to "api/2/projects/1/tags" with a parameter of session_id=1 would produce a result similar to (shortened for brevity):
+A request to "api/2/projects/1/tags?session_id=53" would produce a result similar to (shortened for brevity):
 
 ```json
 {
