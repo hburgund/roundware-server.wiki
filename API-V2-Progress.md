@@ -214,7 +214,7 @@ A malformed or incomplete request may result in a response code of 400 and a res
 ```
 
 
-### POST api/2/stream/:id/heartbeat
+### POST api/2/stream/:id/heartbeat/
 
 Informs the server that a stream is still being listened to.
 
