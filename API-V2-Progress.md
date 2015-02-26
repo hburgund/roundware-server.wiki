@@ -37,7 +37,7 @@ Parameters:
 * **language** - Defaults to 'en' if not provided. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). Stored on session basis because device language can change between sessions.
 
 Access permissions:
-* Authenticated
+* Authenticated (Requires token)
 
 Example:
 
@@ -65,9 +65,7 @@ Retrieves information about a project
 * **session_id** - Required.  Allows project text to be localized based on language of session
 
 Access permissions:
-* Anonymous: None
-* Authenticated: GET
-* Admin: None
+* Authenticated (Requires token)
 
 Example:
 
@@ -114,7 +112,7 @@ Retrieves information about a project
 * **session_id** - Required.  Allows tags to be localized based on language of session
 
 Access permissions:
-* Authenticated
+* Authenticated (Requires token)
 
 Example:
 
@@ -174,7 +172,7 @@ Parameters:
 * **session_id** - Required.
 
 Access permissions:
-* Authenticated
+* Authenticated (Requires token)
 
 Example:
 
@@ -201,7 +199,7 @@ Request Body Parameters:
 * **latitude** - paired with longitude to modify stream location
 
 Access permissions:
-* Authenticated
+* Authenticated (Requires token)
 
 Example:
 
@@ -214,3 +212,15 @@ A malformed or incomplete request may result in a response code of 400 and a res
     "detail": "stream 53 does not exist."
 }
 ```
+
+
+### POST api/2/stream/:id/heartbeat
+
+Informs the server that a stream is still being listened to.
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to "api/2/stream/1/heartbeat" would produce a response code of 200 with no response body.
