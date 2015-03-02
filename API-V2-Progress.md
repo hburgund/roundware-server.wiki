@@ -45,7 +45,7 @@ A request to "api/2/sessions/" with post params of project=1, starttime="2015-01
 
 ```json
 {
-    "id": 51,
+    "session_id": 51,
     "language": "en"
 }
 ```
