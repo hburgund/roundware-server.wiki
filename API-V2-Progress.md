@@ -31,8 +31,8 @@ Creates a new user session for a project, with localization
 
 Parameters:
 
-* **project** - Required. The id of the project to associate this session with.
-* **starttime** - Required. The start time of the session in format "2015-01-01T00:00"
+* **project_id** - Required. The id of the project to associate this session with.
+* **start_time** - Required. The start time of the session in format "2015-01-01T00:00"
 * **client_system** - Required. Device system metadata. Examples: Android 4.1.2, iPhone OS-7.0.4, etc. Stored on session basis because device systems can change over time.
 * **language** - Defaults to 'en' if not provided. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). Stored on session basis because device language can change between sessions.
 
@@ -46,14 +46,7 @@ A request to "api/2/sessions/" with post params of project=1, starttime="2015-01
 ```json
 {
     "id": 51,
-    "starttime": "2015-01-01T00:00:00",
-    "language": "1: Language Code: en",
-    "client_system": "iOS 8.1",
-    "device_id": "12891038109281",
-    "stoptime": null,
-    "client_type": "phone",
-    "demo_stream_enabled": false,
-    "project": 1
+    "language": "en"
 }
 ```
 
