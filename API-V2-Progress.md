@@ -66,7 +66,7 @@ A request to "api/2/projects/1/?session_id=53" would produce a result similar to
 
 ```json
 {
-    "id": 1,
+    "project_id": 1,
     "name": "Test Project",
     "latitude": 1,
     "longitude": 1,
