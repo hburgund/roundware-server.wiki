@@ -224,3 +224,16 @@ Access permissions:
 Example:
 
 A request to "api/2/stream/1/heartbeat" would produce a response code of 200 with no response body.
+
+
+### POST api/2/stream/:id/next/
+
+Advances to the next sound.
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to "api/2/stream/1/next" would produce a response code of 200 with no response body.
+
