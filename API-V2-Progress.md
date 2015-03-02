@@ -247,7 +247,7 @@ Request Body Parameters:
 * **session_id** - Required
 
 Access permissions:
-* Authenticated
+* Authenticated (Requires Token)
 
 Example:
 
