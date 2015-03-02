@@ -240,6 +240,7 @@ Request Body Parameters:
 * **session_id** - Required
 
 Access permissions:
+
 * Authenticated (Requires Token)
 
 Example:
@@ -251,3 +252,18 @@ A POST request to "api/2/envelopes/" with a body parameter of session_id=64 woul
     "envelope_id": 17
 }
 ```
+
+# In Development
+
+### PATCH api/2/envelopes/:id/
+
+Add an asset to an envelope
+
+Request Body Parameters:
+
+* **session_id** - The session identifier
+* **asset_id** - The identifier for the asset to add to the envelope
+
+Access permissions:
+
+* Authenticated (Requires Token)
