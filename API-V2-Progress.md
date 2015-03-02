@@ -237,3 +237,24 @@ Example:
 
 A request to "api/2/stream/1/next" would produce a response code of 200 with no response body.
 
+
+### POST api/2/envelopes/
+
+Creates a new envelope
+
+Request Body Parameters:
+
+* **session_id** - Required
+
+Access permissions:
+* Authenticated
+
+Example:
+
+A POST request to "api/2/envelopes/" with a body parameter of session_id=64 would produce a result similar to:
+
+```json
+{
+    "envelope_id": 17
+}
+```
