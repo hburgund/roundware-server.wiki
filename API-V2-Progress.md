@@ -164,7 +164,7 @@ A request to "api/2/projects/1/tags?session_id=53" would produce a result simila
 ```
 
 
-### POST api/2/stream/
+### POST api/2/streams/
 
 Creates a new audio stream for a session.  The stream_id will match the session_id, and is used in subsequent stream requests.
 
@@ -176,7 +176,7 @@ Access permissions:
 
 Example:
 
-A request to "api/2/stream/" with a parameter of session_id=1 would produce a result similar to:
+A request to "api/2/streams/" with a parameter of session_id=1 would produce a result similar to:
 
 ```json
 {
@@ -186,7 +186,7 @@ A request to "api/2/stream/" with a parameter of session_id=1 would produce a re
 ```
 
 
-### PATCH api/2/stream/:id/
+### PATCH api/2/streams/:id/
 
 Modifies an existing stream with either tags, location, or both. Referenced by stream id.
 
@@ -203,7 +203,7 @@ Access permissions:
 
 Example:
 
-A request to "api/2/stream/1/" with a parameter of tags=3 would produce a response code of 200 with no response body.
+A request to "api/2/streams/1/" with a parameter of tags=3 would produce a response code of 200 with no response body.
 
 A malformed or incomplete request may result in a response code of 400 and a response of:
 
@@ -214,7 +214,7 @@ A malformed or incomplete request may result in a response code of 400 and a res
 ```
 
 
-### POST api/2/stream/:id/heartbeat/
+### POST api/2/streams/:id/heartbeat/
 
 Informs the server that a stream is still being listened to.
 
@@ -223,10 +223,10 @@ Access permissions:
 
 Example:
 
-A request to "api/2/stream/1/heartbeat" would produce a response code of 200 with no response body.
+A request to "api/2/streams/1/heartbeat" would produce a response code of 200 with no response body.
 
 
-### POST api/2/stream/:id/next/
+### POST api/2/streams/:id/next/
 
 Advances to the next sound.
 
@@ -235,7 +235,7 @@ Access permissions:
 
 Example:
 
-A request to "api/2/stream/1/next" would produce a response code of 200 with no response body.
+A request to "api/2/streams/1/next" would produce a response code of 200 with no response body.
 
 
 ### POST api/2/envelopes/
