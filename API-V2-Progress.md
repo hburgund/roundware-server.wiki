@@ -253,8 +253,6 @@ A POST request to "api/2/envelopes/" with a body parameter of session_id=64 woul
 }
 ```
 
-# In Development
-
 ### PATCH api/2/envelopes/:id/
 
 Add an asset to an envelope
@@ -262,9 +260,35 @@ Add an asset to an envelope
 Request Body Parameters:
 
 * **session_id** - Required. The session identifier
-* **asset_id** - Required or file. The identifier for the asset to add to the envelope
-* **file** - Required or asset_id. A file uploaded in the request.
+* **asset_id** - Required OR **file**. The identifier for the asset to add to the envelope
+* **file** - Required OR **asset_id**. A file uploaded in the request.
+* **media_type** - Optional, defines media type for asset
+* **latitude** - Optional, sets location of asset
+* **longitude** - Optional, sets location of asset
+* **submitted** - Optional
 
 Access permissions:
 
 * Authenticated (Requires Token)
+
+Example:
+
+A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, and a binary .wav file in the field "file" would produce a result similar to:
+
+```json
+{
+    "asset_id": 17
+}
+```
+
+# In Development
+
+###GET api/2/stream/:id/current
+
+Replaces:
+
+api/1/?operation=get_current_streaming_asset
+
+Access permissions:
+
+Authenticated (Requires Token)
