@@ -283,12 +283,23 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 
 # In Development
 
-###GET api/2/stream/:id/current
+### GET api/2/stream/:id/current
 
-Replaces:
+Request Body Parameters:
 
-api/1/?operation=get_current_streaming_asset
+* **session_id** - Required. The session identifier
 
 Access permissions:
 
 Authenticated (Requires Token)
+
+Example:
+
+A GET request to "api/2/streams/64/current" would produce a result similar to:
+
+```json
+{
+    "asset_id": 17
+}
+```
+
