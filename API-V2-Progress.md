@@ -261,7 +261,7 @@ Add an asset to an envelope
 
 Request Body Parameters:
 
-* **session_id** - The session identifier
+* **session_id** - Required. The session identifier
 * **asset_id** - Required or file. The identifier for the asset to add to the envelope
 * **file** - Required or asset_id. A file uploaded in the request.
 
