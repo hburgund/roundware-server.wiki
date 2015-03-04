@@ -281,8 +281,6 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 }
 ```
 
-# In Development
-
 ### GET api/2/stream/:id/current
 
 Request Body Parameters:
@@ -303,3 +301,5 @@ A GET request to "api/2/streams/64/current" would produce a result similar to:
 }
 ```
 
+# In Development
+**Timezone support for sessions**
