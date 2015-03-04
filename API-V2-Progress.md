@@ -301,5 +301,4 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 
 
 # In Development
-**Timezone support for sessions**
-* 
+**api/2/assets/**
