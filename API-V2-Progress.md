@@ -32,7 +32,7 @@ Creates a new user session for a project, with localization
 Parameters:
 
 * **project_id** - Required. The id of the project to associate this session with.
-* **start_time** - Required. The start time of the session in format "2015-01-01T00:00"
+* **timezone** - Required. Device timezone in format Z - RFC822 GMT format (e.g. "-0800")
 * **client_system** - Required. Device system metadata. Examples: Android 4.1.2, iPhone OS-7.0.4, etc. Stored on session basis because device systems can change over time.
 * **language** - Defaults to 'en' if not provided. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). Stored on session basis because device language can change between sessions.
 
@@ -301,4 +301,4 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 
 # In Development
 **Timezone support for sessions**
-* using time format Z - RFC822 GMT format (e.g. “-0800”)
+* 
