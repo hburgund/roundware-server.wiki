@@ -231,6 +231,22 @@ Example:
 A request to "api/2/streams/1/next" would produce a response code of 200 with no response body.
 
 
+### GET api/2/stream/:id/current
+
+Access permissions:
+
+Authenticated (Requires Token)
+
+Example:
+
+A GET request to "api/2/streams/64/current" would produce a result similar to:
+
+```json
+{
+    "asset_id": 17
+}
+```
+
 ### POST api/2/envelopes/
 
 Creates a new envelope
@@ -281,25 +297,7 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 }
 ```
 
-### GET api/2/stream/:id/current
 
-Request Body Parameters:
-
-* **session_id** - Required. The session identifier
-
-Access permissions:
-
-Authenticated (Requires Token)
-
-Example:
-
-A GET request to "api/2/streams/64/current" would produce a result similar to:
-
-```json
-{
-    "asset_id": 17
-}
-```
 
 # In Development
 **Timezone support for sessions**
