@@ -303,4 +303,4 @@ A GET request to "api/2/streams/64/current" would produce a result similar to:
 
 # In Development
 **Timezone support for sessions**
-* using time format ZZZZ - RFC822 GMT format (e.g. “-0800”)
+* using time format Z - RFC822 GMT format (e.g. “-0800”)
