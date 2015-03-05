@@ -32,9 +32,9 @@ Creates a new user session for a project, with localization
 Parameters:
 
 * **project_id** - Required. The id of the project to associate this session with.
-* **timezone** - Required. Device timezone in format Z - RFC822 GMT format (e.g. "-0800")
 * **client_system** - Required. Device system metadata. Examples: Android 4.1.2, iPhone OS-7.0.4, etc. Stored on session basis because device systems can change over time.
-* **language** - Defaults to 'en' if not provided. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). Stored on session basis because device language can change between sessions.
+* **timezone** - Optional. Defaults to '0000' if not provided. Device timezone in format Z - RFC822 GMT format (e.g. "-0800")
+* **language** - Optional. Defaults to 'en' if not provided. Each user must have a language for localization purposes. ISO 2-character language code (i.e. 'en', 'fr', 'es' etc). Stored on session basis because device language can change between sessions.
 
 Access permissions:
 * Authenticated (Requires token)
