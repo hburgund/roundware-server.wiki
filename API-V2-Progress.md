@@ -231,7 +231,7 @@ Example:
 A request to "api/2/streams/1/next" would produce a response code of 200 with no response body.
 
 
-### GET api/2/stream/:id/current
+### GET api/2/streams/:id/current
 
 Access permissions:
 
