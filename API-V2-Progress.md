@@ -156,6 +156,48 @@ A request to "api/2/projects/1/tags?session_id=53" would produce a result simila
 }
 ```
 
+### GET api/2/projects/:id/assets/
+
+Retrieves information about a project
+
+* **session_id** - Optional. Filters based on asset's session
+* **tag_ids** - Optional. Filters based on asset's session
+* **media_type** - Optional. Filters based on asset's session
+* **envelope_id** - Optional. Filters based on asset's session
+* **language** - Optional. Filters based on asset's language
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio&language=en" would produce a result similar to:
+
+```json
+[
+    {
+        "id": 19,
+        "audiolength_in_seconds": 6.31,
+        "latitude": 2,
+        "longitude": 2,
+        "filename": "20150309-142000-64.wav",
+        "file": "/rwmedia/20150309-142000-64.wav",
+        "volume": 1,
+        "submitted": true,
+        "created": "2015-03-09T14:20:43",
+        "audiolength": 6306000000,
+        "weight": 50,
+        "mediatype": "audio",
+        "description": "",
+        "session": 64,
+        "project": 1,
+        "language": 1,
+        "initialenvelope": null,
+        "tags": [3,5],
+        "loc_description": [ ]
+    }
+]
+```
 
 ### POST api/2/streams/
 
