@@ -323,7 +323,7 @@ Request Body Parameters:
 * **media_type** - Optional, defines media type for asset
 * **latitude** - Optional, sets location of asset
 * **longitude** - Optional, sets location of asset
-* **tags** - Optional, sets tags of asset
+* **tag_ids** - Optional, sets tags of asset
 * **submitted** - Optional
 
 Access permissions:
