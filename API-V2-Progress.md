@@ -226,7 +226,7 @@ A request to "api/2/streams/" with a parameter of session_id=1 would produce a r
 Modifies an existing stream with either tags, location, or both. Referenced by stream id.
 
 Request Body Parameters:
-* **tags** - one or more tag IDs
+* **tag_ids** - one or more tag IDs
 
 **OR**
 
