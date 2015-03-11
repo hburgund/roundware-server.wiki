@@ -2,7 +2,7 @@
 
 DRF has a standard way of returning error conditions in which the HTTP status code is the measure of success, and the JSON response body includes a single "detail" field with the cause of error.  In the interest of not fighting the framework, the following endpoints operate in the same manner.  Errors will present a HTTP 400 BAD REQUEST, along with a detail field for explanation. Success will be in the form of a HTTP 200, along with a response body filled with relevant resulting data.
 
-###POST api/2/users/
+### POST api/2/users/
 
 POST account creation parameters and obtain a token. The only API endpoint accessible without a token:
 
@@ -55,6 +55,7 @@ A request to "api/2/sessions/" with post params of project=1, starttime="2015-01
 
 Retrieves information about a project
 
+Request Query Parameters
 * **session_id** - Required.  Allows project text to be localized based on language of session
 
 Access permissions:
@@ -101,6 +102,8 @@ A request to "api/2/projects/1/?session_id=53" would produce a result similar to
 ### GET api/2/projects/:id/tags/
 
 Retrieves information about a project
+
+Request Query Parameters:
 
 * **session_id** - Required.  Allows tags to be localized based on language of session
 
@@ -160,6 +163,8 @@ A request to "api/2/projects/1/tags?session_id=53" would produce a result simila
 
 Retrieves information about a project
 
+Request Query Parameters
+
 * **session_id** - Optional. Filters based on asset's session
 * **tag_ids** - Optional. Filters based on asset's session
 * **media_type** - Optional. Filters based on asset's session
@@ -203,7 +208,7 @@ A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio
 
 Creates a new audio stream for a session.  The stream_id will match the session_id, and is used in subsequent stream requests.
 
-Parameters:
+Request Body Parameters:
 * **session_id** - Required.
 
 Access permissions:
@@ -340,7 +345,89 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 }
 ```
 
+### GET api/2/assets/
 
+Retrieve list of assets, filtered by query parameters
+
+Request Query Parameters:
+* **project_id** - Optional
+* **session_id** - Optional
+* **tag_ids** - Optional
+* **media_type** - Optional
+* **language** - Optional
+* **envelope_id** - Optional
+* **longitude** - Optional
+* **latitude** - Optional
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to "api/2/assets/?project_id=1&media_type=audio&language=en" would produce a result similar to:
+
+```json
+[
+    {
+        "id": 10,
+        "audiolength_in_seconds": 2.94,
+        "latitude": 1,
+        "longitude": 1,
+        "filename": "20150303-104806-64.wav",
+        "file": "/rwmedia/20150303-104806-64.wav",
+        "volume": 1,
+        "submitted": true,
+        "created": "2015-03-03T10:48:09",
+        "audiolength": 2936000000,
+        "weight": 50,
+        "mediatype": "audio",
+        "description": "",
+        "session": 64,
+        "project": 1,
+        "language": 1,
+        "initialenvelope": null,
+        "tags": [ ],
+        "loc_description": [ ]
+    },
+]
+```
+
+### GET api/2/assets/:id/
+
+Retrieve a specific asset by its id
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to "api/2/assets/10/" would produce a result similar to:
+
+```json
+{
+    "id": 10,
+    "audiolength_in_seconds": 2.94,
+    "latitude": 1,
+    "longitude": 1,
+    "filename": "20150303-104806-64.wav",
+    "file": "/rwmedia/20150303-104806-64.wav",
+    "volume": 1,
+    "submitted": true,
+    "created": "2015-03-03T10:48:09",
+    "audiolength": 2936000000,
+    "weight": 50,
+    "mediatype": "audio",
+    "description": "",
+    "session": 64,
+    "project": 1,
+    "language": 1,
+    "initialenvelope": null,
+    "tags": [ ],
+    "loc_description": [ ]
+}
+```
 
 # In Development
-**api/2/assets/**
+Consistency in field names - media_type vs mediatype, etc.
