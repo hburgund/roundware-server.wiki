@@ -181,7 +181,7 @@ A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio
 ```json
 [
     {
-        "id": 19,
+        "asset_id": 19,
         "latitude": 2,
         "longitude": 2,
         "filename": "20150309-142000-64.wav",
@@ -371,7 +371,7 @@ A GET request to "api/2/assets/?project_id=1&media_type=audio&language=en" would
 ```json
 [
     {
-        "id": 19,
+        "asset_id": 19,
         "latitude": 2,
         "longitude": 2,
         "filename": "20150309-142000-64.wav",
@@ -409,7 +409,7 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
 
 ```json
 {
-    "id": 10,
+    "asset_id": 10,
     "latitude": 1,
     "longitude": 1,
     "filename": "20150303-104806-64.wav",
