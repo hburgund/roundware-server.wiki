@@ -182,7 +182,6 @@ A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio
 [
     {
         "id": 19,
-        "audiolength_in_seconds": 6.31,
         "latitude": 2,
         "longitude": 2,
         "filename": "20150309-142000-64.wav",
@@ -190,16 +189,18 @@ A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio
         "volume": 1,
         "submitted": true,
         "created": "2015-03-09T14:20:43",
-        "audiolength": 6306000000,
         "weight": 50,
-        "mediatype": "audio",
         "description": "",
         "session": 64,
         "project": 1,
         "language": 1,
-        "initialenvelope": null,
-        "tags": [3,5],
-        "loc_description": [ ]
+        "tags": [
+            3,
+            5
+        ],
+        "loc_description": [ ],
+        "media_type": "audio",
+        "audio_length_in_seconds": 6.31
     }
 ]
 ```
