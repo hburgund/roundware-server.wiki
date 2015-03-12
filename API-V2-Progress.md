@@ -193,7 +193,7 @@ A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio
         "description": "",
         "session": 64,
         "project": 1,
-        "language": 1,
+        "language": "en",
         "tag_ids": [
             3,
             5
@@ -383,7 +383,7 @@ A GET request to "api/2/assets/?project_id=1&media_type=audio&language=en" would
         "description": "",
         "session": 64,
         "project": 1,
-        "language": 1,
+        "language": "en",
         "tag_ids": [
             3,
             5
@@ -421,7 +421,7 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
     "description": "",
     "session": 64,
     "project": 1,
-    "language": 1,
+    "language": "en",
     "tag_ids": [ ],
     "loc_description": [ ],
     "media_type": "audio",
