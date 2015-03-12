@@ -370,7 +370,7 @@ A POST request to "api/2/assets/" would produce a result similar to:
 
 ```json
 {
-    asset_id: 23
+    "asset_id": 23
 }
 ```
 
