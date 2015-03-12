@@ -371,25 +371,26 @@ A GET request to "api/2/assets/?project_id=1&media_type=audio&language=en" would
 ```json
 [
     {
-        "id": 10,
-        "audiolength_in_seconds": 2.94,
-        "latitude": 1,
-        "longitude": 1,
-        "filename": "20150303-104806-64.wav",
-        "file": "/rwmedia/20150303-104806-64.wav",
+        "id": 19,
+        "latitude": 2,
+        "longitude": 2,
+        "filename": "20150309-142000-64.wav",
+        "file": "/rwmedia/20150309-142000-64.wav",
         "volume": 1,
         "submitted": true,
-        "created": "2015-03-03T10:48:09",
-        "audiolength": 2936000000,
+        "created": "2015-03-09T14:20:43",
         "weight": 50,
-        "mediatype": "audio",
         "description": "",
         "session": 64,
         "project": 1,
         "language": 1,
-        "initialenvelope": null,
-        "tags": [ ],
-        "loc_description": [ ]
+        "tags": [
+            3,
+            5
+        ],
+        "loc_description": [ ],
+        "media_type": "audio",
+        "audio_length_in_seconds": 6.31
     },
 ]
 ```
@@ -409,7 +410,6 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
 ```json
 {
     "id": 10,
-    "audiolength_in_seconds": 2.94,
     "latitude": 1,
     "longitude": 1,
     "filename": "20150303-104806-64.wav",
@@ -417,16 +417,15 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
     "volume": 1,
     "submitted": true,
     "created": "2015-03-03T10:48:09",
-    "audiolength": 2936000000,
     "weight": 50,
-    "mediatype": "audio",
     "description": "",
     "session": 64,
     "project": 1,
     "language": 1,
-    "initialenvelope": null,
     "tags": [ ],
-    "loc_description": [ ]
+    "loc_description": [ ],
+    "media_type": "audio",
+    "audio_length_in_seconds": 2.94
 }
 ```
 
