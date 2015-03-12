@@ -194,7 +194,7 @@ A request to "api/2/projects/1/assets?session_id=64&tag_ids=3,5&media_type=audio
         "session": 64,
         "project": 1,
         "language": 1,
-        "tags": [
+        "tag_ids": [
             3,
             5
         ],
@@ -244,7 +244,7 @@ Access permissions:
 
 Example:
 
-A request to "api/2/streams/1/" with a parameter of tags=3 would produce a response code of 200 with no response body.
+A request to "api/2/streams/1/" with a parameter of tag_ids=3 would produce a response code of 200 with no response body.
 
 A malformed or incomplete request may result in a response code of 400 and a response of:
 
@@ -384,7 +384,7 @@ A GET request to "api/2/assets/?project_id=1&media_type=audio&language=en" would
         "session": 64,
         "project": 1,
         "language": 1,
-        "tags": [
+        "tag_ids": [
             3,
             5
         ],
@@ -422,7 +422,7 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
     "session": 64,
     "project": 1,
     "language": 1,
-    "tags": [ ],
+    "tag_ids": [ ],
     "loc_description": [ ],
     "media_type": "audio",
     "audio_length_in_seconds": 2.94
