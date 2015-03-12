@@ -319,14 +319,14 @@ A POST request to "api/2/envelopes/" with a body parameter of session_id=64 woul
 
 ### PATCH api/2/envelopes/:id/
 
-Add an asset to an envelope
+Add an existing asset to an envelope, or create a new asset from included file and add to envelope
 
 Request Body Parameters:
 
 * **session_id** - Required. The session identifier
 * **asset_id** - Required OR **file**. The identifier for the asset to add to the envelope
 * **file** - Required OR **asset_id**. A file uploaded in the request.
-* **media_type** - Optional, defines media type for asset
+* **media_type** - Optional, defines media type for asset, defaults to 'audio'
 * **latitude** - Optional, sets location of asset
 * **longitude** - Optional, sets location of asset
 * **tag_ids** - Optional, sets tags of asset
@@ -343,6 +343,34 @@ A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, 
 ```json
 {
     "asset_id": 17
+}
+```
+
+### POST api/2/assets/
+
+Create a new asset
+
+Request Body Parameters:
+* **session_id** - Required. The session identifier
+* **asset_id** - Required OR **file**. The identifier for the asset to add to the envelope
+* **file** - Required OR **asset_id**. A file uploaded in the request.
+* **media_type** - Optional, defines media type for asset, defaults to 'audio'
+* **latitude** - Optional, sets location of asset
+* **longitude** - Optional, sets location of asset
+* **tag_ids** - Optional, sets tags of asset
+* **submitted** - Optional
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A POST request to "api/2/assets/" would produce a result similar to:
+
+```json
+{
+    asset_id: 23
 }
 ```
 
@@ -430,4 +458,5 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
 ```
 
 # In Development
-Consistency in field names - media_type vs mediatype, etc.
+
+Voting on assets api/2/assets/:id/vote/
