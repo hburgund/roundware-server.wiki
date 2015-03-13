@@ -291,7 +291,10 @@ A GET request to "api/2/streams/64/current" would produce a result similar to:
 
 ```json
 {
-    "asset_id": 17
+    "asset_id": 20,
+    "start_time": "2015-03-13T12:00:09",
+    "duration_in_stream": 2936,
+    "current_server_time": "2015-03-13T12:01:39.883486"
 }
 ```
 
@@ -472,7 +475,7 @@ Access permissions:
 
 Example:
 
-A POST request to "api/2/assets/10/votes" with parameters of session_id=64, vote_type=rate, and value=5 would produce a result similar to:
+A POST request to "api/2/assets/10/votes/" with parameters of session_id=64, vote_type=rate, and value=5 would produce a result similar to:
 
 ```json
 {
@@ -499,8 +502,41 @@ A POST request to "api/2/assets/10/votes" with parameters of session_id=64, vote
 }
 ```
 
+### GET api/2/assets/:id/votes/
+
+Retrieve vote counts for an asset
+
+Request Parameters: None
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to "api/2/assets/10/votes/" would produce a result similar to:
+
+```json
+[
+    {
+        "total": 1,
+        "type": "rate",
+        "avg": 5
+    },
+    {
+        "total": 1,
+        "type": "flag"
+    },
+    {
+        "total": 2,
+        "type": "like"
+    }
+]
+```
+
+
 # In Development
 
-GET api/2/assets/:id/votes
+
 Changes from call notes
 
