@@ -457,6 +457,50 @@ A GET request to "api/2/assets/10/" would produce a result similar to:
 }
 ```
 
+### POST api/2/assets/:id/votes/
+
+Submits a vote (like, flag, rate) for an asset.  Returns the new vote object, as well as an updated vote count for the asset.
+
+Request Body Parameters:
+* **session_id** - Required
+* **vote_type** - Required. One of 'flag', 'like', or 'rate'
+* **value** - Optional, but required for the vote_type 'rate'. An integer value
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A POST request to "api/2/assets/10/votes" with parameters of session_id=64, vote_type=rate, and value=5 would produce a result similar to:
+
+```json
+{
+    "value": 5,
+    "type": "rate",
+    "vote_id": 4,
+    "asset_id": 10,
+    "session_id": 64,
+    "asset_votes": [
+        {
+            "total": 1,
+            "type": "rate",
+            "avg": 5
+        },
+        {
+            "total": 1,
+            "type": "flag"
+        },
+        {
+            "total": 2,
+            "type": "like"
+        }
+    ]
+}
+```
+
 # In Development
 
-Voting on assets api/2/assets/:id/vote/
+GET api/2/assets/:id/votes
+Changes from call notes
+
