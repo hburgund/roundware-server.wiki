@@ -332,6 +332,7 @@ Request Body Parameters:
 * **media_type** - Optional, defines media type for asset, defaults to 'audio'
 * **latitude** - Optional, sets location of asset
 * **longitude** - Optional, sets location of asset
+* **description** - Optional, text description of asset
 * **tag_ids** - Optional, sets tags of asset
 * **submitted** - Optional
 
@@ -360,6 +361,7 @@ Request Body Parameters:
 * **media_type** - Optional, defines media type for asset, defaults to 'audio'
 * **latitude** - Optional, sets location of asset
 * **longitude** - Optional, sets location of asset
+* **description** - Optional, text description of asset
 * **tag_ids** - Optional, sets tags of asset
 * **submitted** - Optional
 
@@ -539,4 +541,3 @@ A GET request to "api/2/assets/10/votes/" would produce a result similar to:
 
 
 Changes from call notes
-
