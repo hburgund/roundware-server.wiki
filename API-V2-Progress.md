@@ -536,6 +536,66 @@ A GET request to "api/2/assets/10/votes/" would produce a result similar to:
 ]
 ```
 
+### POST api/2/events/
+
+Creates and logs a new event
+
+Request Body Parameters:
+* **session_id** - Required.
+* **event_type** - Required
+* **client_time** - Optional
+* **data** - Optional
+* **latitude** - Optional
+* **longitude** - Optional
+* **tag_ids** - Optional
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A POST request to api/2/events/ with body parameters of session_id=64,event_type=test would produce the result:
+```json
+{
+    "server_time": "2015-03-16T12:15:27.865518",
+    "client_time": null,
+    "event_type": "test",
+    "data": null,
+    "latitude": null,
+    "longitude": null,
+    "event_id": 242,
+    "session_id": 64,
+    "tag_ids": null
+}
+```
+
+
+### GET api/2/events/:id/
+
+Retrieves an event by ID
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to api/2/events/242 with a query string parameter of session_id=64 would produce the result:
+
+```json
+{
+    "server_time": "2015-03-16T12:15:27.865518",
+    "client_time": null,
+    "event_type": "test",
+    "data": null,
+    "latitude": null,
+    "longitude": null,
+    "event_id": 242,
+    "session_id": 64,
+    "tag_ids": null
+}
+```
 
 # In Development
 
