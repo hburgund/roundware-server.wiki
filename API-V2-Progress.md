@@ -345,11 +345,27 @@ Access permissions:
 
 Example:
 
-A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, and a binary .wav file in the field "file" would produce a result similar to:
+A PATCH request to "api/2/envelopes/6/" with a body parameter of session_id=64, latitude=1, longitude=1, and a binary .wav file in the field "file" would produce a result similar to:
 
 ```json
 {
-    "asset_id": 17
+    "description": "",
+    "latitude": 1,
+    "longitude": 1,
+    "filename": "20150318-115409-64.wav",
+    "file": "/rwmedia/20150318-115409-64.wav",
+    "volume": 1,
+    "submitted": true,
+    "created": "2015-03-18T11:54:09.447408",
+    "weight": 50,
+    "project": 1,
+    "language": "en",
+    "loc_description": [ ],
+    "asset_id": 29,
+    "media_type": "audio",
+    "audio_length_in_seconds": 2.94,
+    "tag_ids": [ ],
+    "session_id": 64
 }
 ```
 
@@ -378,7 +394,23 @@ A POST request to "api/2/assets/" would produce a result similar to:
 
 ```json
 {
-    "asset_id": 23
+    "description": "",
+    "latitude": 1,
+    "longitude": 1,
+    "filename": "20150312-111939-64.wav",
+    "file": "/rwmedia/20150312-111939-64.wav",
+    "volume": 1,
+    "submitted": true,
+    "created": "2015-03-03T10:48:09",
+    "weight": 50,
+    "project": 1,
+    "language": "en",
+    "loc_description": [ ],
+    "asset_id": 10,
+    "media_type": "audio",
+    "audio_length_in_seconds": 2.94,
+    "tag_ids": [ ],
+    "session_id": 64
 }
 ```
 
