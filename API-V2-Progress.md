@@ -41,12 +41,15 @@ Access permissions:
 
 Example:
 
-A request to "api/2/sessions/" with post params of project=1, starttime="2015-01-01T00:00", and client_type="iOS 8.1" would produce a result similar to:
+A request to "api/2/sessions/" with post params of project=1, timezone="-500", and client_type="iOS 8.1" would produce a result similar to:
 
 ```json
 {
     "session_id": 51,
-    "language": "en"
+    "timezone": "-0500",
+    "language": "en",
+    "client_system": "iOS 8.1",
+    "project_id": 1,
 }
 ```
 
