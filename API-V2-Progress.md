@@ -585,6 +585,40 @@ Request Parameters:
 * **longitude** - Optional, matches on longitude 'startswith'
 * **tag** - Optional, String.  Matches in 'icontains' manner
 
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to api/2/events/, with query parameters session_id=64, server_time__lt=2015-02-27 would produce a result similar to:
+
+```json
+[
+    {
+        "server_time": "2015-02-26T15:11:06",
+        "client_time": null,
+        "event_type": "request_stream",
+        "data": null,
+        "latitude": null,
+        "longitude": null,
+        "tags": null,
+        "event_id": 92,
+        "session_id": 64
+    },
+    {
+        "server_time": "2015-02-26T15:11:36",
+        "client_time": null,
+        "event_type": "modify_stream",
+        "data": null,
+        "latitude": 1,
+        "longitude": 1,
+        "tags": null,
+        "event_id": 93,
+        "session_id": 64
+    }
+]
+```
 
 ### POST api/2/events/
 
