@@ -583,7 +583,7 @@ Request Parameters:
 * **server_time__gt** - Optional, matches on a server time greater than one given
 * **latitude** - Optional, matches on latitude 'startswith'
 * **longitude** - Optional, matches on longitude 'startswith'
-* **tag** - Optional, String.  Matches in 'icontains' manner
+* **tags** - Optional, comma delimited String of tags. Matches on any given tag
 
 Access permissions:
 
@@ -631,7 +631,7 @@ Request Body Parameters:
 * **data** - Optional
 * **latitude** - Optional
 * **longitude** - Optional
-* **tags** - Optional, String.  The text representations of the tags, comma separated. ("blue, round")
+* **tags** - Optional, comma delimited String of tags.  The text representations of the tags ("blue, round")
 
 Access permissions:
 
@@ -683,4 +683,4 @@ A GET request to api/2/events/242 with a query string parameter of session_id=64
 
 # In Development
 
-django filters
+Remaining APIv2 calls
