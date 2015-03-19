@@ -582,7 +582,7 @@ Request Body Parameters:
 * **data** - Optional
 * **latitude** - Optional
 * **longitude** - Optional
-* **tag_ids** - Optional
+* **tags** - Optional, String.  The text representations of the tags, comma separated. ("blue, round")
 
 Access permissions:
 
@@ -601,7 +601,7 @@ A POST request to api/2/events/ with body parameters of session_id=64,event_type
     "longitude": null,
     "event_id": 242,
     "session_id": 64,
-    "tag_ids": null
+    "tags": null
 }
 ```
 
