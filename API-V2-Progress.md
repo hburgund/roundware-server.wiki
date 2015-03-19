@@ -677,11 +677,10 @@ A GET request to api/2/events/242 with a query string parameter of session_id=64
     "longitude": null,
     "event_id": 242,
     "session_id": 64,
-    "tag_ids": null
+    "tags": null
 }
 ```
 
 # In Development
 
-
-Changes from call notes
+django filters
