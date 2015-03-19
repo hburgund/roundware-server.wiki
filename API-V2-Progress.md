@@ -571,6 +571,21 @@ A GET request to "api/2/assets/10/votes/" would produce a result similar to:
 ]
 ```
 
+### GET api/2/events/
+
+Retrieves filterable list of events
+
+Request Parameters:
+* **session_id** - Optional
+* **event_type** - Optional, matches on contents in 'icontains' manner
+* **server_time** - Optional, matches on datetime in 'startswith' manner
+* **server_time__lt** - Optional, matches on a server time less than one given
+* **server_time__gt** - Optional, matches on a server time greater than one given
+* **latitude** - Optional, matches on latitude 'startswith'
+* **longitude** - Optional, matches on longitude 'startswith'
+* **tag** - Optional, String.  Matches in 'icontains' manner
+
+
 ### POST api/2/events/
 
 Creates and logs a new event
