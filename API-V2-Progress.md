@@ -681,6 +681,59 @@ A GET request to api/2/events/242 with a query string parameter of session_id=64
 }
 ```
 
+### GET api/2/listenevents/
+
+Retrieves a filterable list of listenevents
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to api/2/listenevents/ with a query string parameter of session_id=64 would produce the result:
+
+```json
+[
+    {
+        "id": 1,
+        "duration_in_seconds": 6.31,
+        "start_time": "2015-03-13T12:00:04",
+        "session_id": 64,
+        "asset_id": 19
+    },
+    {
+        "id": 2,
+        "duration_in_seconds": 2.94,
+        "start_time": "2015-03-13T12:00:09",
+        "session_id": 64,
+        "asset_id": 20
+    }
+]
+```
+
+### GET api/2/listenevents/:id/
+
+Retrieve listenevent by id
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to api/2/listenevents/12/ would produce the result:
+
+```json
+{
+    "id": 1,
+    "duration_in_seconds": 6.31,
+    "start_time": "2015-03-13T12:00:04",
+    "session_id": 64,
+    "asset_id": 19
+}
+```
+
 # In Development
 
 Remaining APIv2 calls
