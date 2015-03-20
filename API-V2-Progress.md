@@ -583,7 +583,7 @@ Request Parameters:
 * **server_time__gt** - Optional, matches on a server time greater than one given
 * **latitude** - Optional, matches on latitude 'startswith'
 * **longitude** - Optional, matches on longitude 'startswith'
-* **tags** - Optional, comma delimited String of tags. Matches on any given tag
+* **tag_ids** - Optional, comma delimited String of tags. Matches on any given tag
 
 Access permissions:
 
