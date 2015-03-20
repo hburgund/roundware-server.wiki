@@ -631,7 +631,7 @@ Request Body Parameters:
 * **data** - Optional
 * **latitude** - Optional
 * **longitude** - Optional
-* **tags** - Optional, comma delimited String of tags.  The text representations of the tags ("blue, round")
+* **tag_ids** - Optional, comma delimited String of tag ids.
 
 Access permissions:
 
@@ -650,7 +650,7 @@ A POST request to api/2/events/ with body parameters of session_id=64,event_type
     "longitude": null,
     "event_id": 242,
     "session_id": 64,
-    "tags": null
+    "tag_ids": null
 }
 ```
 
@@ -677,7 +677,7 @@ A GET request to api/2/events/242 with a query string parameter of session_id=64
     "longitude": null,
     "event_id": 242,
     "session_id": 64,
-    "tags": null
+    "tag_ids": null
 }
 ```
 
