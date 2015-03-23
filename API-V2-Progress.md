@@ -734,6 +734,90 @@ A GET request to api/2/listenevents/12/ would produce the result:
 }
 ```
 
+### GET api/2/tags/
+
+Retrieves filterable list of tags
+
+Request Parameters:
+* **session_id** - Optional. If provided, returns localized strings in the language of the session. Defaults to 'en'
+* **tag_category_id** - Optional
+* **value** - Optional, matches exactly
+* **description** - Optional, matches on icontains
+* **data** - Optional, matches on icontains
+* **filter** - Optional, exact match
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to api/2/tags/ with a parameter of value=male would produce the result:
+
+```json
+[
+    {
+        "value": "male",
+        "description": "male",
+        "data": "class=tag-one",
+        "filter": "",
+        "tag_category": 3,
+        "loc_description": null,
+        "loc_msg": "male",
+        "relationships": [
+            3,
+            4,
+            5,
+            8,
+            9,
+            22,
+            23
+        ],
+        "tag_id": 3
+    }
+]
+```
+
+### GET api/2/tags/:id/
+
+Gets a tag by id
+
+Request Parameters:
+
+* **session_id** - Optional.  if passed, used to localize the tag with the session language
+
+Access permissions:
+
+* Authenticated (Requires Token)
+
+Example:
+
+A GET request to api/2/tags/3/ with a parameter of session_id=100 would produce the result:
+
+```json
+{
+    "value": "male",
+    "description": "male",
+    "data": "class=tag-one",
+    "filter": "",
+    "tag_category": 3,
+    "loc_description": null,
+    "loc_msg": "male",
+    "relationships": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        22,
+        23
+    ],
+    "tag_id": 3
+}
+```
+
+
+
 # In Development
 
 Remaining APIv2 calls
