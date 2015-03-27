@@ -319,7 +319,10 @@ A POST request to "api/2/envelopes/" with a body parameter of session_id=64 woul
 
 ```json
 {
-    "envelope_id": 17
+    "envelope_id": 22,
+    "session_id": 64,
+    "created": "2015-03-27T12:13:54.712315",
+    "assets": [ ]
 }
 ```
 
