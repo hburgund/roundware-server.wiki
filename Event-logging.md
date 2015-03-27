@@ -18,19 +18,21 @@ longitude*
 tags*
 ```
 
-Here is a list of the most frequently used `event_types` for api/1
+Here is a list of the most frequently used `event_types` for api/1 (* indicates client-side reporting)
 ```
 start_session
 heartbeat
 start_upload
 stop_upload
-start_listen
-stop_listen
+start_record*
+stop_record*
+start_listen*
+stop_listen*
 move_listener
 modify_stream
 stop_session
 cleanup_stream
-client_error
+client_error*
 ```
 
 We will probably want to change some of these and add more for api/2:
