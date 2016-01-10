@@ -1,1 +1,0 @@
-* http://wiki.pitivi.org/wiki/PyGST_Tutorial - Details about PyGST
