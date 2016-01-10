@@ -1,3 +1,3 @@
-Welcome to the roundware-server wiki!
+Welcome to the `roundware-server` wiki!
 
-This is currently primarily being used to document the new REST V2 API. The V2 API will replace the existing V1 non-REST API at some point in the future. Look at the navigation sidebar for details.
+The primary Roundware Wiki can be found in the master repo, but I am using this for preliminary ideas and in-process discussions that aren't yet ready for sharing as up-front as on the master repo.
