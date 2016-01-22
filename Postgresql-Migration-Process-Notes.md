@@ -22,7 +22,7 @@ sudo su - roundware -c "/var/www/roundware/source/roundware/manage.py dumpdata r
 ### Vagrant Steps
 * `git checkout develop` c71270b (will create tag for proper commit: `pre-postgres`)
 * `vagrant up`
-* update server to initial postgres version before any schema changes: `git checkout psql-conversion`
+* update server to initial postgres version before any schema changes: `git checkout psql-conversion` [75bb793]
 * vagrant ssh
 * install dependencies _(should these be incorporated into the code for the tag and run using vagrant provision?)_
 ```
@@ -31,7 +31,7 @@ sudo pip install psycopg2 geopy
 ```
 _(should we include pip requirements updates in this commit so only have to run `pip install -r requirements/common.txt`?)_
 
-* `vagrant provision` _(mainly/exclusively to perform postgres config stuff)_
+* `vagrant provision` _(mainly/exclusively to perform postgres config stuff; manage.py migrate needs to be run as well)_
 * import dumped db into postgres db: `python manage.py loaddata rw-pre-postgres.json`
 * update to `feature/speaker-polygons` branch: `git checkout feature/speaker-polygons` _(need to create specific commit tag once code is cleaned up)_
 * run pip installs: `pip install -r requirements/common.txt --upgrade`
