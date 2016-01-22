@@ -33,7 +33,6 @@ _(should we include pip requirements updates in this commit so only have to run 
 
 * `vagrant provision` _(mainly/exclusively to perform postgres config stuff)_
 * import dumped db into postgres db: `python manage.py loaddata rw-pre-postgres.json`
-** may need to bump up available memory if fixture is large (required 4G RAM for my ~140M fixture in vagrant)
 * update to `feature/speaker-polygons` branch: `git checkout feature/speaker-polygons` _(need to create specific commit tag once code is cleaned up)_
 * run pip installs: `pip install -r requirements/common.txt`
 * `pip install django==1.7.1` _(not sure why this wasn’t already at django==1.7.1, but migration issue otherwise; better to update common.txt and run above command once?)_
@@ -41,9 +40,9 @@ _(should we include pip requirements updates in this commit so only have to run 
 * `./runserver.sh`
 
 ### Not verified yet
-* update to commit with data migrations followed by schema clean-up migrations and admin changes: `git checkout postgres-final`
+* update to commit with schema clean-up migrations and admin changes: `git checkout postgres-final`
 ** removing speaker fields: `mindistance` `maxdistance` `latitude` `longitude` from `models.py` and `admin.py`
-* run data migrations: `python manage.py migrate`
+
 
 ## Production Server Process
 
