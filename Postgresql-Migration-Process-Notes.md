@@ -34,8 +34,7 @@ _(should we include pip requirements updates in this commit so only have to run 
 * `vagrant provision` _(mainly/exclusively to perform postgres config stuff)_
 * import dumped db into postgres db: `python manage.py loaddata rw-pre-postgres.json`
 * update to `feature/speaker-polygons` branch: `git checkout feature/speaker-polygons` _(need to create specific commit tag once code is cleaned up)_
-* run pip installs: `pip install -r requirements/common.txt`
-* `pip install django==1.7.1` _(not sure why this wasn’t already at django==1.7.1, but migration issue otherwise; better to update common.txt and run above command once?)_
+* run pip installs: `pip install -r requirements/common.txt --upgrade`
 * apply new migrations: `python manage.py migrate`
 * `./runserver.sh`
 
